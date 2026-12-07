@@ -126,12 +126,24 @@
       </ul>
     </div>
   {:else}
-    <a class="login-status-create-account btn" href={resolve("/-/register", {})}
-      >{i18n?.["create-account"]}</a
+    <a
+      class="login-status-create-account btn"
+      href={resolve("/-/register?redirect=[[redirect]]", {
+        redirect:
+          page.url.pathname?.length > 1
+            ? page.url.pathname?.substring(1)
+            : (page.params.slug ?? page.data.page?.slug)
+      })}>{i18n?.["create-account"]}</a
     >
     <span>{i18n?.or}</span>
-    <a class="login-status-sign-in btn btn-primary" href={resolve("/-/login", {})}
-      >{i18n?.login}</a
+    <a
+      class="login-status-sign-in btn btn-primary"
+      href={resolve("/-/login?redirect=[[redirect]]", {
+        redirect:
+          page.url.pathname?.length > 1
+            ? page.url.pathname?.substring(1)
+            : (page.params.slug ?? page.data.page?.slug)
+      })}>{i18n?.login}</a
     >
   {/if}
 {:else if pageLayoutState.current === Layout.WIKIJUMP}
@@ -222,13 +234,29 @@
       <button
         class="action-button clickable login"
         onclick={() => {
-          goto(resolve("/-/login", {}), {})
+          goto(
+            resolve("/-/login?redirect=[[redirect]]", {
+              redirect:
+                page.url.pathname?.length > 1
+                  ? page.url.pathname?.substring(1)
+                  : (page.params.slug ?? page.data.page?.slug)
+            }),
+            {}
+          )
         }}><Sprite i="wj-login" />{i18n?.login}</button
       >
       <button
         class="action-button clickable create-account"
         onclick={() => {
-          goto(resolve("/-/register", {}), {})
+          goto(
+            resolve("/-/register?redirect=[[redirect]]", {
+              redirect:
+                page.url.pathname?.length > 1
+                  ? page.url.pathname?.substring(1)
+                  : (page.params.slug ?? page.data.page?.slug)
+            }),
+            {}
+          )
         }}><Sprite i="wj-person-add" />{i18n?.["create-account"]}</button
       >
     </div>
