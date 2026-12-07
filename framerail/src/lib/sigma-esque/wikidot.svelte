@@ -1,5 +1,5 @@
 <script lang="ts">
-  let { header, topBar, sideBar, content, footer, license } = $props()
+  let { header, topBar, sideBar, clientStatus, content, footer, license } = $props()
 </script>
 
 <div id="skrollr-body">
@@ -13,6 +13,12 @@
           <div id="top-bar">
             {@render topBar?.()}
           </div>
+          <div id="login-status">
+            {@render clientStatus?.()}
+          </div>
+          <div id="header-extra-div-1"><span></span></div>
+          <div id="header-extra-div-2"><span></span></div>
+          <div id="header-extra-div-3"><span></span></div>
         </div>
         <div id="content-wrap">
           <div id="side-bar">

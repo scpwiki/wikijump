@@ -13,6 +13,20 @@ const defaults = {
     "security": {},
     "footer-license-unless": {},
 
+    // Login status
+    "login": {},
+    "logout": {},
+    "logout.toast": {},
+    "create-account": {},
+    "my-account": {},
+    "dashboard": {},
+    "profile": {},
+    "notifications": {},
+    "messages": {},
+    "help": {},
+    "settings": {},
+    "or": {},
+
     // Spinny
     "spinny-label.active": {},
     "spinny-label.error": {},

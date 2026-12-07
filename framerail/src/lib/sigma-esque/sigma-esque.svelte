@@ -1,11 +1,15 @@
 <script lang="ts">
-  let { header, topBar, content, footer } = $props()
+  let { header, topBar, clientStatus, content, footer } = $props()
 </script>
 
 <div class="sigma-esque-container">
   <header class="header">
     {@render header?.()}
   </header>
+
+  <div class="client-status">
+    {@render clientStatus?.()}
+  </div>
 
   <nav class="top-bar">
     {@render topBar?.()}
@@ -113,6 +117,26 @@
     padding: 1em 2em;
     color: #fff;
     background: linear-gradient(180deg, var(--col-accent-2) 0%, var(--col-accent-1) 100%);
+  }
+
+  .client-status {
+    position: absolute;
+    top: 2em;
+    right: 4em;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: stretch;
+    background: var(--col-dark-background);
+    border: 1px solid var(--col-dark-border);
+    border-radius: var(--size-border-radius);
+
+    &.separated > :not(:first-child) {
+      border-left: 1px solid var(--col-dark-border);
+    }
   }
 
   .top-bar {
