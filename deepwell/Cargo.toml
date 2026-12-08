@@ -39,7 +39,7 @@ http = "1.4"
 jsonrpsee = { version = "0.26", features = ["macros", "server"] }
 tower = "0.5"
 log = "0.4"
-missive = { version = "0.7", features = ["local", "mailjet"] }
+missive = { version = "0.8", features = ["local", "mailjet"] }
 notify = { version = "9", optional = true }
 paste = "1"
 rand = "0.10"
