@@ -1,5 +1,6 @@
 <script lang="ts">
   import { errorPopupState } from "$lib/stores.svelte"
+  import { page } from "$app/state"
   import { goto } from "$app/navigation"
   import { resolve } from "$app/paths"
   import { untrack } from "svelte"
@@ -12,6 +13,7 @@
 
   let isLoggedIn = $derived<boolean>(data.isLoggedIn)
   let isRegistered = $state<boolean>(false)
+  let redirectPath = $derived(page.url.searchParams?.get("redirect"))
 
   const { form, enhance, errors } = superForm(
     untrack(() => data.registerForm),
@@ -20,7 +22,13 @@
         if (result.type === "success" && result.data?.isRegistered) {
           isRegistered = true
           cancel()
-          await goto(resolve("/-/login", {}))
+          if (redirectPath?.length) {
+            await goto(
+              resolve("/-/login?redirect=[redirect]", { redirect: redirectPath })
+            )
+          } else {
+            await goto(resolve("/-/login", {}))
+          }
           return
         }
 

@@ -1,11 +1,15 @@
 <script lang="ts">
-  let { header, topBar, content, footer } = $props()
+  let { header, topBar, clientStatus, content, footer } = $props()
 </script>
 
 <div class="sigma-esque-container">
   <header class="header">
     {@render header?.()}
   </header>
+
+  <div class="client-status">
+    {@render clientStatus?.()}
+  </div>
 
   <nav class="top-bar">
     {@render topBar?.()}
@@ -29,12 +33,25 @@
 
   :root {
     /* Fallback colors */
-    --text: #111;
-    --background: #fff;
-    --border: #0006;
-    --mild-text: #f0f0f0;
-    --accent: #0066cc;
+    --light-theme-text: #111;
+    --light-theme-background: #fff;
+    --light-theme-border: #0006;
+    --light-theme-mild-text: #f0f0f0;
+    --light-theme-accent: #0066cc;
+
+    --dark-theme-text: #b6c2cf;
+    --dark-theme-background: #222;
+    --dark-theme-border: #b6c2cf;
+    --dark-theme-mild-text: #bbb;
+    --dark-theme-accent: #44aaff;
+
     --error: #b42d0a;
+
+    --text: var(--light-theme-text);
+    --background: var(--light-theme-background);
+    --border: var(--light-theme-border);
+    --mild-text: var(--light-theme--mil-text);
+    --accent: var(--light-theme-accent);
 
     --size-body-font: 16px;
     --size-action-button-font: 14px;
@@ -113,6 +130,26 @@
     padding: 1em 2em;
     color: #fff;
     background: linear-gradient(180deg, var(--col-accent-2) 0%, var(--col-accent-1) 100%);
+  }
+
+  .client-status {
+    position: absolute;
+    top: 2em;
+    right: 4em;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: stretch;
+    background: var(--col-dark-background);
+    border: 1px solid var(--col-dark-border);
+    border-radius: var(--size-border-radius);
+
+    &.separated > :not(:first-child) {
+      border-left: 1px solid var(--col-dark-border);
+    }
   }
 
   .top-bar {
@@ -235,22 +272,22 @@
   @media (prefers-color-scheme: light) {
     :root {
       /* Fallback colors */
-      --text: #111;
-      --background: #fff;
-      --border: #0006;
-      --mild-text: #f0f0f0;
-      --accent: #0066cc;
+      --text: var(--light-theme-text);
+      --background: var(--light-theme-background);
+      --border: var(--light-theme-border);
+      --mild-text: var(--light-theme--mil-text);
+      --accent: var(--light-theme-accent);
     }
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
       /* Fallback colors */
-      --text: #b6c2cf;
-      --background: #222;
-      --border: #b6c2cf;
-      --mild-text: #bbb;
-      --accent: #44aaff;
+      --text: var(--dark-theme-text);
+      --background: var(--dark-theme-background);
+      --border: var(--dark-theme-border);
+      --mild-text: var(--light-dark--mil-text);
+      --accent: var(--dark-theme-accent);
     }
   }
 

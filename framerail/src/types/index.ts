@@ -46,9 +46,11 @@ export interface Locales {
   "main-content": string
   messages: string
   move: string
+  "my-account": string
   navigation: string
   notifications: string
   options: string
+  or: string
   parents: string
   preview: string
   privacy: string

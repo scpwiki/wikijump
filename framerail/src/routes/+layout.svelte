@@ -3,7 +3,8 @@
   import Wikidot from "$lib/sigma-esque/wikidot.svelte"
   import wjBanner from "$assets/logo-outline.min.svg?raw"
   import ui from "$assets/ui.svg?raw"
-  import ErrorPopup from "$lib/popup/error.svelte"
+  import ErrorPopup from "$lib/global/ErrorPopup.svelte"
+  import ClientStatusBox from "$lib/global/ClientStatusBox.svelte"
   import Toasts from "$lib/component/Toasts.svelte"
 
   import { page } from "$app/state"
@@ -72,6 +73,10 @@
       {@html page.data?.compiled_top_bar_html ?? page.error?.compiled_top_bar_html ?? ""}
     {/snippet}
 
+    {#snippet clientStatus()}
+      <ClientStatusBox />
+    {/snippet}
+
     {#snippet sideBar()}
       {@html page.data?.compiled_side_bar_html ??
         page.error?.compiled_side_bar_html ??
@@ -124,6 +129,10 @@
 
     {#snippet topBar()}
       {@html page.data?.compiled_top_bar_html ?? page.error?.compiled_top_bar_html ?? ""}
+    {/snippet}
+
+    {#snippet clientStatus()}
+      <ClientStatusBox />
     {/snippet}
 
     {#snippet content()}

@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { invalidateAll } from "$app/navigation"
+  import { page } from "$app/state"
+  import { goto, invalidateAll } from "$app/navigation"
+  import { resolve } from "$app/paths"
   import { errorPopupState } from "$lib/stores.svelte"
   import { superForm } from "sveltekit-superforms"
   import { untrack } from "svelte"
@@ -11,6 +13,7 @@
   let { data }: PageProps = $props()
 
   let isLoggedIn = $derived<boolean>(data.isLoggedIn)
+  let redirectPath = $derived(page.url.searchParams?.get("redirect"))
 
   const { form, enhance } = superForm(
     untrack(() => data.loginForm),
@@ -19,7 +22,11 @@
         if (result.type === "success" && result.data) {
           toast(ToastType.Success, data.internationalization!["login.toast"]!)
           isLoggedIn = true
-          await invalidateAll()
+          if (redirectPath?.length) {
+            await goto(resolve("/[slug]", { slug: redirectPath }))
+          } else {
+            await invalidateAll()
+          }
           return
         }
 
