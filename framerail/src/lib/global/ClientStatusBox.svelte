@@ -268,6 +268,7 @@
   .client-status {
     .card {
       box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+      color: var(--dark-theme-text);
     }
 
     .action-button {
@@ -280,7 +281,7 @@
       font-family: var(--font-display);
       font-size: var(--size-action-button-font);
       font-weight: 550;
-      color: var(--text);
+      color: var(--dark-theme-text);
       background-color: unset;
       border: 0;
 
@@ -402,7 +403,7 @@
           font-family: var(--font-display);
           font-size: var(--size-body-font);
           font-weight: bold;
-          color: var(--text);
+          color: var(--dark-theme-text);
           text-decoration: none;
         }
       }

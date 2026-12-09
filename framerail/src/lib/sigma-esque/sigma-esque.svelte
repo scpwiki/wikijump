@@ -33,12 +33,25 @@
 
   :root {
     /* Fallback colors */
-    --text: #111;
-    --background: #fff;
-    --border: #0006;
-    --mild-text: #f0f0f0;
-    --accent: #0066cc;
+    --light-theme-text: #111;
+    --light-theme-background: #fff;
+    --light-theme-border: #0006;
+    --light-theme-mild-text: #f0f0f0;
+    --light-theme-accent: #0066cc;
+
+    --dark-theme-text: #b6c2cf;
+    --dark-theme-background: #222;
+    --dark-theme-border: #b6c2cf;
+    --dark-theme-mild-text: #bbb;
+    --dark-theme-accent: #44aaff;
+
     --error: #b42d0a;
+
+    --text: var(--light-theme-text);
+    --background: var(--light-theme-background);
+    --border: var(--light-theme-border);
+    --mild-text: var(--light-theme--mil-text);
+    --accent: var(--light-theme-accent);
 
     --size-body-font: 16px;
     --size-action-button-font: 14px;
@@ -259,22 +272,22 @@
   @media (prefers-color-scheme: light) {
     :root {
       /* Fallback colors */
-      --text: #111;
-      --background: #fff;
-      --border: #0006;
-      --mild-text: #f0f0f0;
-      --accent: #0066cc;
+      --text: var(--light-theme-text);
+      --background: var(--light-theme-background);
+      --border: var(--light-theme-border);
+      --mild-text: var(--light-theme--mil-text);
+      --accent: var(--light-theme-accent);
     }
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
       /* Fallback colors */
-      --text: #b6c2cf;
-      --background: #222;
-      --border: #b6c2cf;
-      --mild-text: #bbb;
-      --accent: #44aaff;
+      --text: var(--dark-theme-text);
+      --background: var(--dark-theme-background);
+      --border: var(--dark-theme-border);
+      --mild-text: var(--light-dark--mil-text);
+      --accent: var(--dark-theme-accent);
     }
   }
 
